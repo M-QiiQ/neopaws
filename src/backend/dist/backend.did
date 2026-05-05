@@ -1,0 +1,115 @@
+type UserId = principal;
+type Timestamp = int;
+type ProfilePublic = 
+ record {
+   createdAt: Timestamp;
+   displayName: text;
+   id: UserId;
+   neopoints: nat;
+ };
+type PetStatsPublic = 
+ record {
+   happiness: nat;
+   health: nat;
+   hunger: nat;
+   level: nat;
+ };
+type PetSpecies = 
+ variant {
+   Kacheek;
+   Lupe;
+   Poogle;
+   Shoyru;
+   Uni;
+ };
+type PetPublic = 
+ record {
+   accessory: PetAccessory;
+   color: PetColor;
+   createdAt: Timestamp;
+   name: text;
+   owner: UserId;
+   species: PetSpecies;
+   stats: PetStatsPublic;
+ };
+type PetColor = 
+ variant {
+   Blue;
+   Green;
+   Pink;
+   Purple;
+   Red;
+   Yellow;
+ };
+type PetAccessory = 
+ variant {
+   Bow;
+   Cape;
+   Collar;
+   Glasses;
+   Hat;
+   None;
+ };
+type ItemType = 
+ variant {
+   Food;
+   Potion;
+   Toy;
+   Trophy;
+   Wearable;
+ };
+type ItemRarity = 
+ variant {
+   Common;
+   Rare;
+   UltraRare;
+   Uncommon;
+ };
+type ItemPublic = 
+ record {
+   effect: ItemEffect;
+   id: ItemId;
+   itemType: ItemType;
+   name: text;
+   quantity: nat;
+   rarity: ItemRarity;
+ };
+type ItemId = nat;
+type ItemEffect = 
+ variant {
+   FeedPet: nat;
+   HappyPet: nat;
+   HealPet: nat;
+   LevelUpPet;
+   None;
+ };
+type GameResult = 
+ record {
+   gameId: GameId;
+   neopointsEarned: nat;
+   score: nat;
+ };
+type GamePublic = 
+ record {
+   gameId: GameId;
+   timesPlayed: nat;
+ };
+type GameId = text;
+type CustomizeRequest = 
+ record {
+   accessory: opt PetAccessory;
+   color: opt PetColor;
+   name: opt text;
+ };
+service : {
+  adoptPet: (name: text, species: PetSpecies, color: PetColor) -> (bool);
+  completeGame: (gameId: GameId, score: nat) -> (GameResult);
+  customizePet: (req: CustomizeRequest) -> (bool);
+  getActivePet: () -> (opt PetPublic) query;
+  getInventory: () -> (vec ItemPublic) query;
+  getOrCreateProfile: (displayName: text) -> (ProfilePublic);
+  getProfile: () -> (opt ProfilePublic) query;
+  getProfileById: (userId: UserId) -> (opt ProfilePublic) query;
+  listGameStats: () -> (vec GamePublic) query;
+  useItem: (itemId: ItemId) -> (bool);
+}

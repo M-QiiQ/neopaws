@@ -1,0 +1,81 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type GameId__669134594 = Text;
+type GameRecord__84906383 =
+  {gameId : GameId__669134594; var timesPlayed : Nat};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type ItemEffect__560639270 =
+  {#FeedPet : Nat; #HappyPet : Nat; #HealPet : Nat; #LevelUpPet; #None};
+type ItemId__833640393 = Nat;
+type ItemRarity__104123550 = {#Common; #Rare; #UltraRare; #Uncommon};
+type ItemType__589532070 = {#Food; #Potion; #Toy; #Trophy; #Wearable};
+type Item__322480688 =
+  {
+    effect : ItemEffect__560639270;
+    id : ItemId__833640393;
+    itemType : ItemType__589532070;
+    name : Text;
+    var quantity : Nat;
+    rarity : ItemRarity__104123550
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PetAccessory__182445837 = {#Bow; #Cape; #Collar; #Glasses; #Hat; #None};
+type PetColor__146950640 = {#Blue; #Green; #Pink; #Purple; #Red; #Yellow};
+type PetSpecies__841838067 = {#Kacheek; #Lupe; #Poogle; #Shoyru; #Uni};
+type PetStats__564131006 =
+  {var happiness : Nat; var health : Nat; var hunger : Nat; var level : Nat};
+type Pet__111243230 =
+  {
+    var accessory : PetAccessory__182445837;
+    var color : PetColor__146950640;
+    createdAt : Timestamp__301639476;
+    var name : Text;
+    owner : UserId__158757552;
+    species : PetSpecies__841838067;
+    stats : PetStats__564131006
+  };
+type Profile__901378260 =
+  {
+    createdAt : Timestamp__301639476;
+    var displayName : Text;
+    id : UserId__158757552;
+    var neopoints : Nat
+  };
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+actor {
+  stable gameStats :
+    {
+      var root : Node__46230540<GameId__669134594, GameRecord__84906383>;
+      var size : Nat__490723111
+    };
+  stable inventories :
+    {
+      var root :
+        Node__46230540<UserId__158757552, List__415060402<Item__322480688>>;
+      var size : Nat__490723111
+    };
+  stable pets :
+    {
+      var root : Node__46230540<UserId__158757552, Pet__111243230>;
+      var size : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<UserId__158757552, Profile__901378260>;
+      var size : Nat__490723111
+    }
+};

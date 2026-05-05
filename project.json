@@ -1,0 +1,23 @@
+{
+  "overview": "A Neopets-inspired logged-in dashboard where users adopt and customize virtual pets, manage their inventory, and play mini-games — all in a vibrant retro early-2000s visual style.",
+  "features": [
+    "Internet Identity login with protected dashboard",
+    "Pet showcase and adoption — choose a species, name your pet",
+    "Pet customization — rename, recolor, add accessories with live preview",
+    "Inventory grid with item details, rarity badges, and use actions",
+    "Mini-games that award items on completion",
+    "Sticky navigation bar with account info and section links",
+    "Retro Neopets-inspired colorful UI"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "neopets",
+    "virtual-pets",
+    "games",
+    "retro",
+    "dashboard",
+    "inventory",
+    "interactive"
+  ],
+  "last_updated": "2026-05-05T14:39:58.673Z"
+}

@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "General Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.625rem;
+
+    --background: 0.975 0 0;
+    --foreground: 0.12 0 0;
+    --card: 0.99 0.01 0;
+    --card-foreground: 0.12 0 0;
+    --popover: 0.99 0.01 0;
+    --popover-foreground: 0.12 0 0;
+
+    --primary: 0.5 0.27 240;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.55 0.33 334;
+    --secondary-foreground: 0.12 0 0;
+    --muted: 0.92 0.02 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.65 0.24 131;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.55 0.26 28;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0.02 0;
+    --input: 0.92 0.02 0;
+    --ring: 0.5 0.27 240;
+
+    --chart-1: 0.5 0.27 240;
+    --chart-2: 0.55 0.33 334;
+    --chart-3: 0.65 0.24 131;
+    --chart-4: 0.75 0.22 70;
+    --chart-5: 0.68 0.26 60;
+
+    --sidebar: 0.95 0.01 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.5 0.27 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.55 0.33 334;
+    --sidebar-accent-foreground: 0.12 0 0;
+    --sidebar-border: 0.88 0.02 0;
+    --sidebar-ring: 0.5 0.27 240;
+  }
+
+  .dark {
+    --background: 0.15 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.18 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.65 0.25 240;
+    --primary-foreground: 0.15 0 0;
+
+    --secondary: 0.68 0.28 334;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.28 0.02 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.75 0.22 131;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.68 0.24 28;
+    --destructive-foreground: 0.15 0 0;
+
+    --border: 0.32 0.02 0;
+    --input: 0.25 0.02 0;
+    --ring: 0.65 0.25 240;
+
+    --chart-1: 0.65 0.25 240;
+    --chart-2: 0.68 0.28 334;
+    --chart-3: 0.75 0.22 131;
+    --chart-4: 0.72 0.24 70;
+    --chart-5: 0.7 0.26 60;
+
+    --sidebar: 0.18 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.65 0.25 240;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.68 0.28 334;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.32 0.02 0;
+    --sidebar-ring: 0.65 0.25 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "General Sans";
+    src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-display: swap;
+  }
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bubble-button {
+    @apply px-6 py-3 rounded-full font-bold font-display text-sm shadow-lg hover:shadow-xl transition-smooth hover:scale-105 active:scale-95 border-2 border-current;
+  }
+
+  .bubble-card {
+    @apply bg-card rounded-3xl p-6 shadow-xl border-2 border-border;
+  }
+
+  .retro-shadow {
+    @apply shadow-lg shadow-black/20;
+  }
+
+  .pet-sprite {
+    @apply rounded-2xl border-4 border-current animate-bounce;
+  }
+
+  .neopaws-dash {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  .inventory-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6;
+  }
+}
